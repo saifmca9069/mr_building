@@ -1,3 +1,4 @@
+import { useState } from "react";
 import factory from "../assets/factory.png";
 import warehouses from "../assets/warehouses.png";
 import sports from "../assets/sports-halls.png";
@@ -19,6 +20,15 @@ const applications = [
 ];
 
 const PebApplications = () => {
+  const [flipped, setFlipped] = useState({});
+
+  const toggleFlip = (index) => {
+    setFlipped((prev) => ({
+      ...prev,
+      [index]: !prev[index],
+    }));
+  };
+
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-6">
@@ -36,8 +46,17 @@ const PebApplications = () => {
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {applications.map((item, i) => (
-            <div key={i} className="group [perspective:1000px] cursor-pointer">
-              <div className="relative w-full h-72 transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+            <div
+              key={i}
+              className="group [perspective:1000px] cursor-pointer"
+              onClick={() => toggleFlip(i)} // Mobile Tap
+            >
+              <div
+                className={`relative w-full h-72 transition-transform duration-700 [transform-style:preserve-3d] 
+                  ${flipped[i] ? "[transform:rotateY(180deg)]" : ""} 
+                  group-hover:[transform:rotateY(180deg)] 
+                  hover:[transform:rotateY(180deg)]`}
+              >
                 
                 {/* FRONT SIDE */}
                 <div className="absolute inset-0 bg-[#ff9e019e] rounded-xl shadow-md p-6 text-center flex flex-col justify-center items-center [backface-visibility:hidden]">
@@ -47,13 +66,11 @@ const PebApplications = () => {
 
                 {/* BACK SIDE */}
                 <div className="absolute inset-0 rounded-xl shadow-md overflow-hidden [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                  {/* Image Background */}
                   <img
                     src={item.img}
                     alt={item.title}
                     className="absolute inset-0 w-full h-full object-cover opacity-40 blur-sm"
                   />
-                  {/* Overlay + Text */}
                   <div className="relative z-10 bg-[#2d348a]/80 w-full h-full flex flex-col justify-center items-center text-center p-6 rounded-xl">
                     <h3 className="text-lg font-semibold text-yellow-400 mb-2">{item.title}</h3>
                     <p className="text-sm text-white">{item.desc}</p>

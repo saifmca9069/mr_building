@@ -42,6 +42,7 @@ import CompanyProfile from "./components/CompanyProfile";
 import Pre_engineered_structure from "./product/Pre_engineered_structure";
 import Prefabricated_industrial_shed from "./product/prefabricated_industrial_shed";
 import Pre_fabricated_structure_with_mezzanine from "./product/Pre_fabricated_structure_with_mezzanine";
+import PrefabricatedWarehouse from "./product/PrefabricatedWarehouse";
 
 
 // Gallery Sub Pages
@@ -54,7 +55,7 @@ import Pre_fabricated_structure_with_mezzanine from "./product/Pre_fabricated_st
 function App() {
   return (
     <Router>
-      <div className="flex flex-col min-h-screen font-poppins">
+      <div className=" font-poppins overflow-x-hidden">
         {/* Topbar + Navbar */}
         <Topbar />
         <Navbar />
@@ -99,6 +100,9 @@ function App() {
             <Route path="/product/Pre_engineered_structure" element={<Pre_engineered_structure />} />
             <Route path="/product/Prefabricated_industrial_shed" element={< Prefabricated_industrial_shed/>} />
             <Route path="/product/Pre_fabricated_structure_with_mezzanine" element={< Pre_fabricated_structure_with_mezzanine/>} />
+             <Route path="/product/PrefabricatedWarehouse" element={<PrefabricatedWarehouse />} />
+
+
 
             {/* Gallery Sub Routes */}
             {/* <Route path="/gallery/photo1" element={<PhotoGallery1 />} />
