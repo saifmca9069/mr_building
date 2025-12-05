@@ -32,7 +32,7 @@ import ChairmanMessage from "./about/ChairmanMessage";
 // Product Sub Pages
 import TopPEBCompanies from ".//product/TopPEBCompanies";
 import PrefabIndustrialShed from ".//product/PrefabIndustrialShed";
-import PrefabStructureMezzanine from ".//product/PrefabStructureMezzanine";
+import TollPlazaShed from "./product/TollPlazaShed";
 import PEBBuilding from ".//product/PEBBuilding";
 import PreEngineeringBuilding from ".//product/PreEngineeringBuilding";
 import MultiStoryBuilding from ".//product/MultiStoryBuilding";
@@ -43,6 +43,14 @@ import Pre_engineered_structure from "./product/Pre_engineered_structure";
 import Prefabricated_industrial_shed from "./product/prefabricated_industrial_shed";
 import Pre_fabricated_structure_with_mezzanine from "./product/Pre_fabricated_structure_with_mezzanine";
 import PrefabricatedWarehouse from "./product/PrefabricatedWarehouse";
+import PebFactoryShed from "./product/PebFactoryShed";
+import SteelStructure from "./product/SteelStructure";
+import PreFabricatedShelter from "./product/PreFabricatedShelter";
+import Mezzaninebuildings from "./product/PebMezzaninebuildings";
+import Petrolpump from "./product/Petrolpump";
+import PebMezzaninebuildings from "./product/PebMezzaninebuildings";
+
+
 
 
 // Gallery Sub Pages
@@ -91,7 +99,7 @@ function App() {
             {/* Product Sub Routes */}
             <Route path="/product/top-peb-companies" element={<TopPEBCompanies />} />
             <Route path="/product/prefab-industrial-shed" element={<PrefabIndustrialShed />} />
-            <Route path="/product/prefab-structure-mezzanine" element={<PrefabStructureMezzanine />} />
+            <Route path="/product/TollPlazaShed" element={<TollPlazaShed />} />
             <Route path="/product/peb-building" element={<PEBBuilding />} />
             <Route path="/product/pre-engineering-building" element={<PreEngineeringBuilding />} />
             <Route path="/product/multi-story-building" element={<MultiStoryBuilding />} />
@@ -100,7 +108,13 @@ function App() {
             <Route path="/product/Pre_engineered_structure" element={<Pre_engineered_structure />} />
             <Route path="/product/Prefabricated_industrial_shed" element={< Prefabricated_industrial_shed/>} />
             <Route path="/product/Pre_fabricated_structure_with_mezzanine" element={< Pre_fabricated_structure_with_mezzanine/>} />
-             <Route path="/product/PrefabricatedWarehouse" element={<PrefabricatedWarehouse />} />
+             <Route path="/product/Pre-fabricated-Warehouse" element={<PrefabricatedWarehouse />} />
+             <Route path="/product/Peb-Factory-Shed" element={<PebFactoryShed />} />
+             <Route path="/product/pre-febricated-building-steel-structure" element={<SteelStructure/>} />
+             <Route path="/product/Pre-Fabricated-Shelter" element={<PreFabricatedShelter/>} />
+             <Route path="/product/peb-mezzanine-buildings" element={<PebMezzaninebuildings/>} />
+             <Route path="/product/Petrolpump" element={<Petrolpump/>}/>
+              
 
 
 
