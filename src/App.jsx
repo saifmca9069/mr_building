@@ -49,6 +49,11 @@ import PreFabricatedShelter from "./product/PreFabricatedShelter";
 import Mezzaninebuildings from "./product/PebMezzaninebuildings";
 import Petrolpump from "./product/Petrolpump";
 import PebMezzaninebuildings from "./product/PebMezzaninebuildings";
+import PufPanelBuilding from "./product/PufPanelBuilding";
+import SteelStructureBuilding from "./product/SteelStructureBuilding";
+import PrefabricatedMetalBuilding from "./product/PrefabricatedMetalBuilding";
+import ColdStorages from "./product/ColdStorages";
+import Godowns from "./product/Godowns";
 
 
 
@@ -114,6 +119,18 @@ function App() {
              <Route path="/product/Pre-Fabricated-Shelter" element={<PreFabricatedShelter/>} />
              <Route path="/product/peb-mezzanine-buildings" element={<PebMezzaninebuildings/>} />
              <Route path="/product/Petrolpump" element={<Petrolpump/>}/>
+            <Route path="/product/Puf-Pannel-Building" element={<PufPanelBuilding/>}/>
+         <Route path="/product/Steel-Structure-Building" element={<SteelStructureBuilding/>}/>
+       <Route path="/product/Prefabricated-Metal-Building" element={<PrefabricatedMetalBuilding/>}/>
+       <Route path="/product/Cold-Storages" element={<ColdStorages/>}/>
+              <Route path="/product/Godowns" element={<Godowns/>}/>
+                     <Route path="/product/Turnkey-Projects" element={<TurnkeyProjects/>}/>
+
+
+
+
+
+
               
 
 

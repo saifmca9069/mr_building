@@ -29,9 +29,39 @@ import multi6 from "../assets/godown.png";
 
 import civil1 from "../assets/turnkey.png";
 import roof1 from "../assets/roofing-solutions.png";
-import logo from "../assets/logo.jpg";
+import logo from "../assets/logodesign.png";
 
 const NavigationMenu = () => {
+  // Add CSS animations
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+    return () => document.head.removeChild(style);
+  }, []);
+
   // ──────────────────────────────────────────────────────────────
   //  State
   // ──────────────────────────────────────────────────────────────
@@ -157,9 +187,9 @@ const NavigationMenu = () => {
       items: [
         { text: "Pre Fabricated Building Steel Structure", link: "/product/pre-febricated-building-steel-structure", img: eng1 },
         { text: "Pre Fabricated Shelter", link: "/product/Pre-Fabricated-Shelter", img: eng2 },
-        { text: " Peb Mezzanine buildings", link: "/product/peb-mezzanine-buildings", img: eng5 },
+        { text: "Peb Mezzanine buildings", link: "/product/peb-mezzanine-buildings", img: eng5 },
         { text: "PEB with Civil Work", link: "/product/civil-work", img: eng4 },
-        { text: "petrol pump canopy", link: "/product/Petrolpump", img: eng3 },
+        { text: "Petrol pump canopy", link: "/product/Petrolpump", img: eng3 },
       ],
     },
     {
@@ -177,7 +207,7 @@ const NavigationMenu = () => {
     {
       id: "civil",
       title: "Civil Work",
-      items: [{ text: "Turnkey Projects", link: "/projects", img: civil1 }],
+      items: [{ text: "Turnkey Projects", link: "/Turnkey-Projects", img: civil1 }],
     },
     {
       id: "roofing",
@@ -196,7 +226,7 @@ const NavigationMenu = () => {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           <a href="/" className="flex-shrink-0">
-            <img src={logo} alt="MAK Building" className="h-10 md:h-12" />
+            <img src={logo} alt="MAK Building" className="h-20 md:h-12" />
           </a>
 
           {/* Desktop Nav */}
@@ -214,8 +244,9 @@ const NavigationMenu = () => {
               </button>
               {activeDropdown === "about" && (
                 <ul
-                  className="absolute left-0 mt-2 w-64 bg-white shadow-xl border rounded-lg py-2 z-50"
+                  className="absolute left-0 mt-2 w-64 bg-white shadow-xl border rounded-lg py-2 z-50 animate-slideDown"
                   onMouseLeave={() => setActiveDropdown(null)}
+                  style={{ animation: 'slideDown 0.3s ease-out forwards' }}
                 >
                   {aboutMenu.map((it, i) => (
                     <li key={i}>
@@ -234,59 +265,84 @@ const NavigationMenu = () => {
             <div className="relative group">
               <button
                 className="px-4 py-2 text-gray-800 hover:text-blue-600 font-medium flex items-center transition-colors"
-                onMouseEnter={() => setActiveDropdown("products")}
+                onMouseEnter={() => {
+                  setActiveDropdown("products");
+                  setHoveredProduct(productRangeMenu[0]);
+                }}
               >
                 Product Range <ChevronDown className="ml-1 w-4 h-4" />
               </button>
 
-              {activeDropdown === "products" && (
+     {activeDropdown === "products" && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 mt-2 w-[90vw] max-w-7xl bg-white shadow-2xl rounded-lg overflow-hidden z-50 flex"
+                  className="fixed mt-2 bg-white shadow-2xl rounded-lg overflow-hidden z-50 flex animate-slideDown"
                   onMouseLeave={() => {
                     setActiveDropdown(null);
                     setHoveredProduct(null);
                   }}
+                  style={{
+                    animation: 'slideDown 0.3s ease-out forwards',
+                    width: '950px', 
+                    maxWidth: '95vw',
+                    left: '10%',
+                    transform: 'translateX(-50%)',
+                    top: '80px'
+                  }}
                 >
-                  <div className="w-80 bg-gradient-to-b from-blue-900 to-blue-800 text-white p-4 overflow-y-auto max-h-[80vh]">
-                    {productRangeMenu.map(sec => (
-                      <div
-                        key={sec.id}
-                        onMouseEnter={() => setHoveredProduct(sec)}
-                        className={`px-4 py-3 rounded-lg cursor-pointer flex items-center justify-between transition-all ${
-                          hoveredProduct?.id === sec.id
-                            ? "bg-white text-blue-900 shadow-md"
-                            : "hover:bg-blue-700"
-                        }`}
-                      >
-                        <span className="font-medium text-sm">{sec.title}</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </div>
-                    ))}
+                  {/* Left Sidebar - Categories */}
+                  <div className="w-64 flex-shrink-0 bg-gradient-to-b from-blue-900 to-blue-800 text-white p-4 overflow-y-auto" style={{ maxHeight: '500px' }}>
+                    <div className="space-y-1">
+                      {productRangeMenu.map(sec => (
+                        <div
+                          key={sec.id}
+                          onMouseEnter={() => setHoveredProduct(sec)}
+                          className={`px-3 py-2.5 rounded-md cursor-pointer flex items-center justify-between transition-all duration-200 ${
+                            hoveredProduct?.id === sec.id
+                              ? "bg-white text-blue-900 shadow-md"
+                              : "hover:bg-blue-700"
+                          }`}
+                        >
+                          <span className="text-sm font-medium">{sec.title}</span>
+                          <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${
+                            hoveredProduct?.id === sec.id ? "translate-x-1" : ""
+                          }`} />
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="flex-1 p-6 bg-gray-50 overflow-y-auto max-h-[80vh]">
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                      {currentProduct?.items.map((it, i) => (
-                        <a
-                          key={i}
-                          href={it.link}
-                          className="group block bg-white rounded-lg shadow-sm hover:shadow-xl transition-all overflow-hidden border border-gray-200"
-                        >
-                          <div className="h-32 bg-gray-100 overflow-hidden">
-                            <img
-                              src={it.img}
-                              alt={it.text}
-                              className="w-full h-full object-cover group-hover:scale-110 transition-transform"
-                              loading="lazy"
-                            />
-                          </div>
-                          <div className="p-3">
-                            <p className="text-xs font-medium text-gray-800 group-hover:text-blue-600 line-clamp-2">
-                              {it.text}
-                            </p>
-                          </div>
-                        </a>
-                      ))}
+                  {/* Right Content Area - Products Grid */}
+                  <div className="flex-1 bg-white overflow-y-auto" style={{ maxHeight: '500px' }}>
+                    <div className="p-6">
+                      {/* ADJUSTMENT: grid-cols-4 for smaller images/cards */}
+                      <div className="grid grid-cols-4 gap-4"> 
+                        {currentProduct?.items.map((it, i) => (
+                          <a
+                            key={i}
+                            href={it.link}
+                            className="group block bg-white rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
+                            style={{
+                              animation: `fadeInUp 0.3s ease-out forwards ${i * 0.05}s`,
+                              opacity: 0
+                            }}
+                          >
+                            {/* ADJUSTMENT: Reduced h-32 to h-24 for smaller images */}
+                            <div className="h-24 bg-gray-100 overflow-hidden relative"> 
+                              <img
+                                src={it.img}
+                                alt={it.text}
+                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                loading="lazy"
+                              />
+                            </div>
+                            <div className="p-2 text-center"> {/* Adjusted padding */}
+                              <p className="text-xs font-medium text-gray-800 group-hover:text-blue-600 line-clamp-2 transition-colors duration-200">
+                                {it.text}
+                              </p>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -318,27 +374,27 @@ const NavigationMenu = () => {
       </div>
 
       {/* ─────────────────────── SMOOTH MOBILE MENU WITH FIXED HEIGHT ─────────────────────── */}
-{mobileMenuOpen && (
-  <div className="fixed inset-0 z-50 lg:hidden">
-    {/* Backdrop */}
-    <div 
-      className="fixed inset-0  transition-opacity duration-300"
-      onClick={closeMobile}
-    />
-    
-    {/* Menu Panel - 90% from top */}
-    <div className="fixed inset-x-0 top-0 bottom-70 lg:hidden w-full bg-white shadow-2xl transform transition-transform duration-300 ease-out flex flex-col  overflow-hidden">
-      
-      {/* Fixed Header */}
-      <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 py-4 flex items-center justify-between shadow-sm">
-        <img src={logo} alt="MAK Building" className="h-8" />
-        <button
-          onClick={closeMobile}
-          className="p-2 rounded-full hover:bg-gray-100 transition-colors duration-200"
-        >
-          <X className="w-6 h-6 text-gray-700" />
-        </button>
-      </div>
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-30 transition-opacity duration-300"
+            onClick={closeMobile}
+          />
+          
+          {/* Menu Panel - Slides in from the right */}
+          <div className="fixed inset-y-0 right-0 w-11/12 max-w-sm lg:hidden bg-white shadow-2xl transform transition-transform duration-300 ease-out flex flex-col overflow-hidden">
+            
+            {/* Fixed Header */}
+            <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 py-4 flex items-center justify-between shadow-sm">
+              <img src={logo} alt="MAK Building" className="h-8" />
+              <button
+                onClick={closeMobile}
+                className="p-2 rounded-full hover:bg-gray-100 transition-colors duration-200"
+              >
+                <X className="w-6 h-6 text-gray-700" />
+              </button>
+            </div>
 
             {/* Scrollable Content */}
             <div className="flex-1 overflow-y-auto px-4 py-6 space-y-2">

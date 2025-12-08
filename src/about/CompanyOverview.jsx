@@ -126,6 +126,7 @@ export default function CompanyOverview() {
           </div>
         </div>
       </div>
+      <AboutMenu/>
     </section>
   );
 }
